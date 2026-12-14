@@ -26,6 +26,21 @@ if (homeLine.includes("\n") || homeLine.includes("\r")) {
 if (homeLine.trim() === "") {
   throw new Error("home line is whitespace-only; Dad has a trick to deny");
 }
+// Revised after the first local run (157/200): the dish, the trick,
+// and the denial are all in place, so leave the wording untouched
+// and harden the writer. Guard the two load-bearing details — the
+// ginger-scallion water going into the filling, and the juice on
+// the chin as proof — and reject leading/trailing whitespace, tabs,
+// or double spaces so the recipe-card line stays clean to read.
+if (homeLine !== homeLine.trim()) {
+  throw new Error("home line must not start or end with whitespace");
+}
+if (homeLine.includes("\t") || homeLine.includes("  ")) {
+  throw new Error("home line must use single spaces, no tabs");
+}
+if (!homeLine.includes("ginger-scallion water") || !homeLine.endsWith("chin.")) {
+  throw new Error("home line must keep the trick and the chin-juice proof");
+}
 
 const homeOutDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(homeOutDir, { recursive: true });
